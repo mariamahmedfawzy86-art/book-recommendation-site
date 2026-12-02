@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next Page</title>
+<style>
+:root{--bg:#faf5ee;--surface:#f2e9dc;--text:#3b2a20;--muted:#85705f;--teal:#8b5a3c;--head:#3e2a20;--on:#fffaf2;--line:#e3d4c0;--err:#a63d2f;--errbg:#f8e3de;--okbg:#ebe0c8;--ink:#3b2a20;color-scheme:light;box-sizing:border-box;background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1611;--surface:#2a1f18;--text:#f0e4d4;--muted:#b5a08c;--teal:#d4a373;--head:#2a1f18;--on:#1f1611;--line:#43342a;--err:#ffb4a2;--errbg:#442620;--okbg:#3a2c20;--ink:#e8d6bf; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1611;--surface:#2a1f18;--text:#f0e4d4;--muted:#b5a08c;--teal:#d4a373;--head:#2a1f18;--on:#1f1611;--line:#43342a;--err:#ffb4a2;--errbg:#442620;--okbg:#3a2c20;--ink:#e8d6bf; color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--head);z-index:11;padding:12px 14px 10px;border-bottom:3px solid #b98258}
+.brand{font:italic 700 1.45rem Georgia,"Times New Roman",serif;color:#f3e4cf;max-width:720px;margin:0 auto 8px;letter-spacing:.01em}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:720px;margin:0 auto}
+nav a{color:#e9d9c3;text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap;font-size:.92rem}
+nav a[aria-current="page"]{background:#f3e4cf;color:#3e2a20;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:26px 18px 32px}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px;letter-spacing:-.01em}
+h2{font:700 1.3rem Georgia,serif;margin:0 0 6px}
+.muted{color:var(--muted)}
+h1+p.muted{font:italic 1.05rem/1.5 Georgia,"Times New Roman",serif}
+.btn{display:inline-block;background:var(--teal);color:var(--on);border:0;border-radius:10px;padding:12px 20px;min-height:46px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:hover{filter:brightness(.92)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal);box-shadow:none}
+.btn[disabled]{opacity:.65;cursor:default;filter:none}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible+span{outline:3px solid #b98258;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:block;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-family:Georgia,serif}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin-top:20px}
+.book{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.book strong{display:block;margin-top:10px;line-height:1.25;font-family:Georgia,serif}
+.book:hover .cover{transform:translateY(-3px)}
+.cover{position:relative;overflow:hidden;border-radius:4px 8px 8px 4px;color:#f6e7d1;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 10px 12px 18px;font:700 .85rem/1.2 Georgia,serif;aspect-ratio:2/3;box-shadow:0 6px 14px rgba(59,42,32,.28);transition:transform .15s}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:rgba(0,0,0,.22);box-shadow:1px 0 0 rgba(255,255,255,.12)}
+.cover::after{content:"";position:absolute;top:14px;left:18px;right:10px;height:2px;background:rgba(246,231,209,.45)}
+.cover small{display:block;font:italic 400 .7rem Georgia,serif;opacity:.85;margin-top:3px}
+.cover.big{width:165px;font-size:1.05rem;flex:none}
+.stars{color:var(--teal);letter-spacing:1px}
+.detail{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px}
+.detail>div:last-child{flex:1;min-width:230px}
+.tag{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font:italic .9rem Georgia,serif}
+.card,.row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;box-shadow:0 2px 8px rgba(59,42,32,.07)}
+.row{display:flex;gap:16px}
+.row .cover{width:64px;font-size:.55rem;padding:6px 5px 6px 11px;flex:none;align-self:flex-start;box-shadow:0 3px 7px rgba(59,42,32,.25)}
+.row .cover::before{width:5px}.row .cover::after{top:7px;left:11px;right:5px}.row .cover small{display:none}
+.info{display:flex;flex-direction:column;gap:6px;flex:1}
+.info strong{font-family:Georgia,serif;font-size:1.05rem}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;margin-top:8px}
+input[type=text],input[type=email],input[type=search],select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-height:44px}
+.link{background:none;border:0;color:var(--err);font:inherit;text-align:left;padding:6px 0;cursor:pointer;min-height:36px}
+.note{padding:12px 16px;border-radius:10px;margin:16px 0;border-left:4px solid var(--teal)}
+.note.ok{background:var(--okbg)}.note.err{background:var(--errbg);color:var(--err);font-weight:600;border-left-color:var(--err)}
+.empty{text-align:center;padding:32px 18px}
+a{color:var(--teal)}
+#q{width:100%;margin-top:16px}
+.info .btn{align-self:flex-start}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:1.02rem Georgia,serif;color:var(--text);cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--teal)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.post h2{margin:4px 0}
+.post .meta,.meta{font-size:.88rem;color:var(--muted);margin:2px 0}
+details summary{cursor:pointer;color:var(--teal);font-weight:600;margin:8px 0}
+textarea{width:100%;min-height:110px;resize:vertical}
+.quizcard{display:block;text-decoration:none;color:var(--text)}
+.quizcard .btn{margin-top:4px}
+.opt.good{background:var(--okbg);border-color:var(--teal)}
+.opt.bad{background:var(--errbg);border-color:var(--err)}
+.opt[disabled]{cursor:default}
+blockquote.qod{margin:18px 0 4px;padding:12px 16px;border-left:4px solid var(--teal);background:var(--surface);border-radius:0 10px 10px 0;font:italic 1.05rem/1.5 Georgia,serif}
+blockquote.qod cite{display:block;font:.85rem system-ui,sans-serif;color:var(--muted);margin-top:4px}
+.quizcard{width:100%;text-align:left;font:inherit;cursor:pointer}
+.qt{display:block;font:700 1.3rem Georgia,serif;margin-bottom:6px;color:var(--text)}
+.qd{display:block;margin-bottom:10px}
+h2.big{font-size:2.3rem;letter-spacing:.2em;margin:8px 0 12px}
+footer{max-width:720px;margin:0 auto;padding:0 18px 28px;font:italic .9rem Georgia,serif;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="brand">Next Page</div><nav id="nav" aria-label="Main"></nav></header>
+<main id="app"></main>
+<footer class="muted">Prototype with placeholder data. No database and no real login.</footer>
+<script>
+const ENH=true;
+const G=["Fantasy","Mystery","Romance","Sci-Fi","Historical","Non-fiction"];
+const COL={"Fantasy":["#6b4226","#3b2314"],"Mystery":["#4a3b32","#251c17"],"Romance":["#8c4a3a","#4d2420"],"Sci-Fi":["#5b5240","#2e2a1f"],"Historical":["#8a6a43","#4f3b24"],"Non-fiction":["#6f6258","#352e29"]};
+const B=[
+{id:"b1",t:"The Last Lantern Keeper",a:"Mara Ellison",g:"Fantasy",r:4.6,s:"A lighthouse girl inherits the last lantern that keeps the sea monsters asleep, and must learn why it is dimming."},
+{id:"b2",t:"Ashes of the Thornwood",a:"Idris Calloway",g:"Fantasy",r:4.3,s:"A banished knight returns to a burned forest where every tree remembers a name."},
+{id:"b3",t:"The Quiet Room on Harlow Street",a:"Nadia Farouk",g:"Mystery",r:4.5,s:"A night nurse notices one patient who never sleeps, and one visitor who always arrives at 3 a.m."},
+{id:"b4",t:"Nine Clues Before Midnight",a:"Owen Tarrant",g:"Mystery",r:4.1,s:"A retired puzzle maker has one night to solve the riddle that a stranger left on his door."},
+{id:"b5",t:"Letters from the Nile Hotel",a:"Salma Haddad",g:"Romance",r:4.4,s:"Two strangers share one hotel room number by mistake, and a year of letters under the door."},
+{id:"b6",t:"Orbit of Small Hours",a:"Kenji Arai",g:"Sci-Fi",r:4.7,s:"The night shift on a quiet space station is interrupted by a message from its own future."},
+{id:"b7",t:"The Salt Road Atlas",a:"Rania Mostafa",g:"Historical",r:4.2,s:"A mapmaker’s daughter follows an ancient trade route to finish her father’s last atlas."},
+{id:"b8",t:"Habits of a Quiet Mind",a:"Lena Brooks",g:"Non-fiction",r:4.0,s:"Short, practical chapters on focus, rest, and how to study without burning out."}];
+const ST=[["want_to_read","Want to read"],["reading","Reading"],["read","Read"]];
+const st={sel:new Set(["Fantasy","Mystery"]),saved:[{id:"b6",status:"read",rating:5},{id:"b1",status:"want_to_read",rating:null},{id:"b3",status:"reading",rating:null}],cur:"b1",msg:null,qz:{i:0,ans:[]},q:"",tv:{i:0,score:0,pick:null,done:false},rt:{i:0,ans:[]},goal:5,rmsg:null,fz:{id:"",i:0,ans:[],pick:null,score:0,done:false}};
+const NAV=(ENH?[["login","Login"]]:[]).concat([["quiz","Genre quiz"],["home","Home"],["quizzes","Quizzes"],["reviews","Reviews"],["ebooks","Free eBooks"],["book","Book page"],["saved","My saved list"]]);
+const $=s=>document.querySelector(s);
+const bk=id=>B.find(b=>b.id===id);
+const cover=(b,big)=>`<div class="cover${big?" big":""}" style="background:linear-gradient(160deg,${COL[b.g][0]},${COL[b.g][1]})"><span>${b.t}<small>${b.a}</small></span></div>`;
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+const QZ=[
+{q:"What kind of mood are you in?",o:[["Cozy and calm",["Romance","Non-fiction"]],["Curious and a little on edge",["Mystery","Sci-Fi"]],["Ready for an adventure",["Fantasy","Historical"]]]},
+{q:"Where do you want to escape to?",o:[["Another world entirely",["Fantasy","Sci-Fi"]],["A different century",["Historical","Romance"]],["A city after midnight",["Mystery"]],["Right here, but better",["Non-fiction"]]]},
+{q:"Pick your perfect reading spot",o:[["Under a blanket while it rains",["Romance","Mystery"]],["A long train ride",["Historical","Sci-Fi"]],["A quiet café table",["Non-fiction","Fantasy"]]]}];
+const P=[
+{b:"b1",t:"A lighthouse, a lantern, and a lot of heart",by:"Hana",d:"Nov 21, 2026",r:5,x:"I did not expect a story about a dimming lantern to make me this emotional.",m:"The world is small, a single lighthouse and the sea around it, but every page feels lived in. The sea monsters are never over-explained, which keeps them frightening. If you like fantasy that values atmosphere over battles, start here."},
+{b:"b6",t:"I read Orbit of Small Hours in one night",by:"Omar",d:"Nov 18, 2026",r:5,x:"A quiet space station, a strange message, and no way to put it down.",m:"The best science fiction asks a small question and lets it grow. Here the question is what you would do if you heard from your future self. The ending is gentle and a little heartbreaking."},
+{b:"b3",t:"A cozy mystery with a chill down the spine",by:"Layla",d:"Nov 12, 2026",r:4,x:"The night-shift setting is the real star of this one.",m:"The pacing is slow on purpose, so the late-night visitor feels more unsettling with every chapter. A few clues are easy to guess, but the atmosphere makes up for it."},
+{b:"b5",t:"Letters under the door: a love story on paper",by:"Youssef",d:"Nov 5, 2026",r:4,x:"Two strangers, one room number, and a year of letters.",m:"The letters are the best part, funny at first and then quietly tender. It leans sweet rather than dramatic, so it works well as a comfort read."}];
+const E=[["Pride and Prejudice","Jane Austen",1342,"Romance"],["Frankenstein","Mary Shelley",84,"Sci-Fi"],["The Adventures of Sherlock Holmes","Arthur Conan Doyle",1661,"Mystery"],["Alice’s Adventures in Wonderland","Lewis Carroll",11,"Fantasy"],["Dracula","Bram Stoker",345,"Gothic"],["Moby Dick","Herman Melville",2701,"Adventure"]];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const TV=[
+{q:"Who wrote Pride and Prejudice?",o:["Charlotte Brontë","Jane Austen","Mary Shelley","George Eliot"],a:1,e:"Jane Austen published it in 1813."},
+{q:"In Mary Shelley’s novel, who is Frankenstein?",o:["The monster","The scientist who creates it","A village doctor","The ship captain"],a:1,e:"Victor Frankenstein is the scientist. The creature has no name."},
+{q:"Who is Sherlock Holmes’s loyal friend and storyteller?",o:["Dr. Watson","Inspector Lestrade","Professor Moriarty","Mycroft"],a:0,e:"Dr. John Watson narrates most of the stories."},
+{q:"Which story begins with a girl following a white rabbit?",o:["Peter Pan","Alice’s Adventures in Wonderland","The Secret Garden","Matilda"],a:1,e:"Lewis Carroll wrote it in 1865."},
+{q:"What kind of whale is Moby Dick?",o:["Blue whale","Humpback","Sperm whale","Orca"],a:2,e:"Moby Dick is a huge white sperm whale."}];
+const RQ=[
+{q:"Your ideal Saturday?",o:[["Exploring somewhere new","The Explorer"],["Daydreaming with music on","The Dreamer"],["Cracking a puzzle","The Detective"],["A long coffee with a friend","The Romantic"]]},
+{q:"Pick a superpower",o:[["Time travel","The Explorer"],["Talking to dragons","The Dreamer"],["Reading minds","The Detective"],["Learning anything instantly","The Scholar"]]},
+{q:"Your friends say you are...",o:[["Curious","The Scholar"],["Observant","The Detective"],["Sentimental","The Romantic"],["Imaginative","The Dreamer"]]},
+{q:"Pick a first line",o:[["“The door was unlocked, and that was wrong.”","The Detective"],["“The ship left at dawn, with or without us.”","The Explorer"],["“She kept every letter he ever wrote.”","The Romantic"],["“Here is one idea that changed how I think.”","The Scholar"]]}];
+const TY={"The Explorer":{g:"Sci-Fi",d:"You love big journeys and bigger ideas."},"The Dreamer":{g:"Fantasy",d:"You live for new worlds and a little magic."},"The Detective":{g:"Mystery",d:"You notice everything and love a good puzzle."},"The Romantic":{g:"Romance",d:"You read for the feelings and the slow burn."},"The Scholar":{g:"Non-fiction",d:"You read to learn, and you enjoy every page of it."}};
+const QUO=[["A lantern is only a promise that someone is still awake.","The Last Lantern Keeper"],["Every station sleeps, but the silence listens.","Orbit of Small Hours"],["Some doors are left unlocked on purpose.","The Quiet Room on Harlow Street"],["Maps are just letters from people who walked first.","The Salt Road Atlas"]];
+const qod=()=>{const q=QUO[Math.floor(Date.now()/864e5)%QUO.length];return `<blockquote class="qod">“${q[0]}”<cite>${q[1]}</cite></blockquote>`};
+const chal=()=>{const r=st.saved.filter(x=>x.status==="read").length,pc=Math.min(100,r/st.goal*100);return `<div class="card"><strong>Reading challenge</strong><p class="muted">${r} of ${st.goal} books read</p><div class="bar"><i style="width:${pc}%"></i></div><label>My goal<select data-goal="1">${[3,5,10,12].map(n=>`<option value="${n}"${n===st.goal?" selected":""}>${n} books</option>`).join("")}</select></label></div>`};
+const FQ=[
+{id:"char",t:"Which book character are you?",d:"4 questions. Meet your fictional twin.",k:"res",pre:"You are ",
+q:[{q:"Pick a place to spend the night",o:[["A lighthouse by the sea","lamp"],["A quiet hospital ward","nurse"],["A space station","eng"],["A caravan on an old trade road","map"],["A hotel with a balcony","hotel"]]},
+{q:"Your best quality?",o:[["Patience","lamp"],["Sharp eyes","nurse"],["Curiosity","eng"],["Sense of direction","map"],["A way with words","hotel"]]},
+{q:"Pick a snack",o:[["Warm bread","lamp"],["Strong tea","nurse"],["Anything from a vending machine","eng"],["Dates and olives","map"],["Something sweet","hotel"]]},
+{q:"Your motto?",o:[["Keep the light on","lamp"],["Notice everything","nurse"],["Always ask what if","eng"],["Follow the road","map"],["Write it down","hotel"]]}],
+r:{lamp:{n:"The Lantern Keeper",d:"Patient, loyal, and braver than you think.",b:"b1"},nurse:{n:"The Night Nurse",d:"Calm in the dark, and nothing escapes you.",b:"b3"},eng:{n:"The Station Engineer",d:"Curious, practical, and always asking what if.",b:"b6"},map:{n:"The Mapmaker’s Daughter",d:"Adventurous, determined, and born to wander.",b:"b7"},hotel:{n:"The Letter Writer",d:"Warm, funny, and a romantic at heart.",b:"b5"}}},
+{id:"coffee",t:"Order a coffee, get a book",d:"3 cozy questions, one perfect match.",k:"res",pre:"",
+q:[{q:"Your coffee order?",o:[["Black espresso","Mystery"],["Oat latte","Romance"],["Iced, with caramel","Sci-Fi"],["Spiced chai","Fantasy"]]},
+{q:"Pick a café table",o:[["By the window","Romance"],["In the corner","Mystery"],["Next to the outlet, obviously","Sci-Fi"],["Anywhere with a view","Fantasy"]]},
+{q:"Pick a pastry",o:[["Butter croissant","Historical"],["Chocolate cake","Romance"],["Cheesecake","Non-fiction"],["Cinnamon roll","Fantasy"]]}],
+r:{Mystery:{n:"A mysterious kind of day",d:"You want a page-turner with a secret in it.",b:"b3"},Romance:{n:"A sweet, cozy kind of day",d:"You want warm feelings and a happy sigh.",b:"b5"},"Sci-Fi":{n:"A what-if kind of day",d:"You want big ideas and a little wonder.",b:"b6"},Fantasy:{n:"A magical kind of day",d:"You want another world to disappear into.",b:"b1"},Historical:{n:"A time-travel kind of day",d:"You want to walk through the past.",b:"b7"},"Non-fiction":{n:"A learn-something kind of day",d:"You want a book that makes you feel smarter.",b:"b8"}}},
+{id:"emoji",t:"Guess the book from emojis",d:"5 emoji clues. Can you crack them all?",k:"score",
+q:[{q:"🐋 ⚓ 🌊",o:["Moby Dick","Treasure Island","The Old Man and the Sea","Twenty Thousand Leagues Under the Sea"],a:0,e:"A captain, a whale, and a very long chase."},
+{q:"⚡ 🧪 🌩️",o:["Frankenstein","Dracula","Dr Jekyll and Mr Hyde","The Time Machine"],a:0,e:"Mary Shelley’s monster story."},
+{q:"🔍 🎩 🧣",o:["The Adventures of Sherlock Holmes","Murder on the Orient Express","Rebecca","The Maltese Falcon"],a:0,e:"Detective Holmes, on Baker Street."},
+{q:"🧛 🦇 🏰",o:["Dracula","Carmilla","The Vampyre","Interview with the Vampire"],a:0,e:"Bram Stoker, 1897."},
+{q:"💍 🏡 💌",o:["Pride and Prejudice","Jane Eyre","Wuthering Heights","Emma"],a:0,e:"Elizabeth Bennet and Mr. Darcy."}]},
+{id:"myth",t:"Myth or fact?",d:"5 statements about famous books. True or false?",k:"score",
+q:[{q:"Dracula was published in 1897.",o:["True","False"],a:0,e:"Bram Stoker’s novel came out in 1897."},
+{q:"Sherlock Holmes says “Elementary, my dear Watson” word for word in the original stories.",o:["True","False"],a:1,e:"The famous line never appears exactly like that in Conan Doyle’s stories."},
+{q:"Mary Shelley began writing Frankenstein when she was 18.",o:["True","False"],a:0,e:"She started it in the summer of 1816, at 18."},
+{q:"Moby Dick was an instant bestseller.",o:["True","False"],a:1,e:"It sold poorly at first and only became a classic decades later."},
+{q:"Alice’s Adventures in Wonderland was first published in the 1800s.",o:["True","False"],a:0,e:"Lewis Carroll published it in 1865."}]}];
+const fq=()=>FQ.find(x=>x.id===st.fz.id);
+function homeList(){const q=st.q.trim().toLowerCase(),n=st.sel.size;
+const l=q?B.filter(b=>(b.t+" "+b.a).toLowerCase().includes(q)):n?B.filter(b=>st.sel.has(b.g)):[...B].sort((a,b)=>b.r-a.r).slice(0,6);
+return l.length?`<div class="grid">${l.map(b=>`<button class="book" data-act="open" data-id="${b.id}">${cover(b)}<strong>${b.t}</strong><span class="muted">${b.a}</span><br><span class="stars">${stars(b.r)}</span> ${b.r}</button>`).join("")}</div>`:`<p class="muted">No books found. Try another title or author.</p>`}
+const V={
+fun(){const z=st.fz,Q=fq();if(!Q)return V.quizzes();const n=Q.q.length;
+const bar=`<div class="bar"><i style="width:${z.i/n*100}%"></i></div><p class="muted">Question ${z.i+1} of ${n}</p>`;
+if(Q.k==="res"){
+if(z.ans.length===n){const sc={};z.ans.forEach((a,i)=>{const k=Q.q[i].o[a][1];sc[k]=(sc[k]||0)+1});
+const w=Object.keys(Q.r).sort((x,y)=>(sc[y]||0)-(sc[x]||0))[0],r=Q.r[w],b=bk(r.b);
+return `<h1>${Q.pre}${r.n}</h1><p class="muted">${r.d}</p><div class="detail">${cover(b,1)}<div><h2>Your match: ${b.t}</h2><p class="muted">by ${b.a}</p><p>${b.s}</p><button class="btn" data-act="open" data-id="${b.id}">View the book</button> <button class="btn ghost" data-act="freset">Retake quiz</button> <a class="btn ghost" href="#quizzes">All quizzes</a></div></div>`}
+const q=Q.q[z.i];
+return `<h1>${Q.t}</h1>${bar}<h2>${q.q}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-act="fa" data-i="${i}">${o[0]}</button>`).join("")}</div>`}
+if(z.done){const m=z.score>=4?"Brilliant! You really know your books.":z.score>=2?"Not bad. Keep reading!":"Plenty to discover. Try the free eBooks!";
+return `<h1>Your score</h1><p class="muted">${m}</p><div class="card empty"><h2>${z.score} of ${n}</h2><button class="btn" data-act="freset">Play again</button> <a class="btn ghost" href="#quizzes">All quizzes</a></div>`}
+const q=Q.q[z.i],p=z.pick;
+return `<h1>${Q.t}</h1>${bar}<h2 class="${Q.id==="emoji"?"big":""}">${q.q}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt${p===null?"":i===q.a?" good":i===p?" bad":""}" data-act="fp" data-i="${i}"${p===null?"":" disabled"}>${o}</button>`).join("")}</div>`+(p===null?"":`<div class="note ${p===q.a?"ok":"err"}" role="status">${p===q.a?"Correct! ":"Not quite. "}${q.e}</div><button class="btn" data-act="fn">${z.i<n-1?"Next question":"See my score"}</button>`)},
+quizzes(){return `<h1>Quizzes</h1><p class="muted">Pick a quiz and find your next favorite book.</p>`+[["nq","Find your next read","3 questions, one book matched to your mood."],["trivia","Book trivia","5 questions on famous classics. How many can you get right?"],["reader","What kind of reader are you?","4 questions to discover your reader type."]].map(q=>`<a class="card quizcard" href="#${q[0]}"><h2>${q[1]}</h2><p class="muted">${q[2]}</p><span class="btn">Start</span></a>`).join("")+FQ.map(f=>`<button class="card quizcard" data-act="fstart" data-id="${f.id}"><span class="qt">${f.t}</span><span class="muted qd">${f.d}</span><span class="btn">Start</span></button>`).join("")},
+trivia(){const t=st.tv;
+if(t.done){const m=t.score>=4?"Bookworm level. Impressive!":t.score>=2?"Nice work. A few more classics will do it.":"Time to visit the free eBooks!";
+return `<h1>Your score</h1><p class="muted">${m}</p><div class="card empty"><h2>${t.score} of ${TV.length}</h2><button class="btn" data-act="treset">Play again</button> <a class="btn ghost" href="#ebooks">Free eBooks</a></div>`}
+const q=TV[t.i],p=t.pick;
+return `<h1>Book trivia</h1><div class="bar"><i style="width:${t.i/TV.length*100}%"></i></div><p class="muted">Question ${t.i+1} of ${TV.length}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt${p===null?"":i===q.a?" good":i===p?" bad":""}" data-act="ta" data-i="${i}"${p===null?"":" disabled"}>${o}</button>`).join("")}</div>`+(p===null?"":`<div class="note ${p===q.a?"ok":"err"}" role="status">${p===q.a?"Correct! ":"Not quite. "}${q.e}</div><button class="btn" data-act="tn">${t.i<TV.length-1?"Next question":"See my score"}</button>`)},
+reader(){const z=st.rt;
+if(z.ans.length===RQ.length){const sc={};z.ans.forEach((a,i)=>{const k=RQ[i].o[a][1];sc[k]=(sc[k]||0)+1});
+const k=Object.keys(TY).sort((x,y)=>(sc[y]||0)-(sc[x]||0))[0],ty=TY[k],b=B.filter(x=>x.g===ty.g).sort((x,y)=>y.r-x.r)[0];
+return `<h1>You are ${k}</h1><p class="muted">${ty.d}</p><div class="detail">${cover(b,1)}<div><h2>Your match: ${b.t}</h2><p class="muted">by ${b.a}</p><p>${b.s}</p><button class="btn" data-act="open" data-id="${b.id}">View the book</button> <button class="btn ghost" data-act="rreset">Retake quiz</button></div></div>`}
+const q=RQ[z.i];
+return `<h1>What kind of reader are you?</h1><div class="bar"><i style="width:${z.i/RQ.length*100}%"></i></div><p class="muted">Question ${z.i+1} of ${RQ.length}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-act="ra" data-i="${i}">${o[0]}</button>`).join("")}</div>`},
+nq(){const z=st.qz;
+if(z.ans.length===QZ.length){const sc={};z.ans.forEach((a,i)=>QZ[i].o[a][1].forEach(g=>sc[g]=(sc[g]||0)+1));
+const g=G.slice().sort((x,y)=>(sc[y]||0)-(sc[x]||0))[0],b=B.filter(x=>x.g===g).sort((x,y)=>y.r-x.r)[0];
+return `<h1>Your next read</h1><p class="muted">Your answers point to ${g}.</p><div class="detail">${cover(b,1)}<div><h2>${b.t}</h2><p class="muted">by ${b.a}</p><p><span class="stars">${stars(b.r)}</span> ${b.r}</p><p>${b.s}</p><button class="btn" data-act="open" data-id="${b.id}">View the book</button> <button class="btn ghost" data-act="qreset">Retake quiz</button></div></div>`}
+const q=QZ[z.i];
+return `<h1>Find your next read</h1><p class="muted">Three quick questions, one perfect match.</p><div class="bar"><i style="width:${z.i/QZ.length*100}%"></i></div><p class="muted">Question ${z.i+1} of ${QZ.length}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-act="qa" data-i="${i}">${o[0]}</button>`).join("")}</div>`},
+reviews(){return `<h1>Reader reviews</h1><p class="muted">Short blog posts from our readers.</p>`+(st.rmsg?`<div class="note ${st.rmsg[0]}" role="status">${st.rmsg[1]}</div>`:"")+`<details class="card"><summary>Write your own review</summary><label>Your name<input type="text" id="rn" maxlength="40"></label><label>Book<select id="rb">${B.map(b=>`<option value="${b.id}">${b.t}</option>`).join("")}</select></label><label>Rating<select id="rr">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join("")}</select></label><label>Review title<input type="text" id="rt" maxlength="80"></label><label>Your review<textarea id="rx" maxlength="600"></textarea></label><div id="rm" role="status"></div><p><button class="btn" data-act="pub">Publish my review</button></p></details>`+P.map(p=>{const b=bk(p.b);return `<article class="card post"><div class="meta">${b.t} · ${esc(p.d)}</div><h2>${esc(p.t)}</h2><p class="meta">By ${esc(p.by)} · <span class="stars">${stars(p.r)}</span></p><p>${esc(p.x)}</p>${p.m?`<details><summary>Read the full review</summary><p>${esc(p.m)}</p><button class="btn ghost" data-act="open" data-id="${b.id}">View the book</button></details>`:`<button class="btn ghost" data-act="open" data-id="${b.id}">View the book</button>`}</article>`}).join("")},
+ebooks(){return `<h1>Free eBooks</h1><p class="muted">Classics you can download legally and read on any device.</p><p class="note ok">Downloads open Project Gutenberg in a new tab. Choose EPUB or Kindle.</p>`+E.map(e=>`<div class="row"><div class="info"><strong>${e[0]}</strong><span class="muted">${e[1]} · ${e[3]}</span><a class="btn" href="https://www.gutenberg.org/ebooks/${e[2]}" target="_blank" rel="noopener">Download</a></div></div>`).join("")},
+login(){return `<h1>Log in</h1><p class="muted">Prototype only: any details open the genre quiz.</p>
+<div class="card"><label>Name<input type="text" id="nm" placeholder="Your name"></label><label>Email<input type="email" id="em" placeholder="you@example.com"></label><p><button class="btn" data-act="login">Log in</button></p></div>`},
+quiz(){return `<h1>Pick your genres</h1><p class="muted">Choose the genres you love. We use them to recommend books.</p>`+
+(st.msg?`<div class="note ${st.msg[0]}" role="status">${st.msg[1]}</div>`:"")+
+`<div class="chips">${G.map(g=>`<label class="chip"><input type="checkbox" value="${g}"${st.sel.has(g)?" checked":""}><span>${g}</span></label>`).join("")}</div><button class="btn" data-act="quiz">Save my genres</button>`+(st.msg&&st.msg[0]==="ok"?` <a class="btn ghost" href="#home">See my recommendations</a>`:"")},
+home(){const n=st.sel.size;return `<h1>Picked for you</h1><p class="muted">${n?"Because you chose "+[...st.sel].join(", ")+".":"Top rated books while you pick your genres."}</p>${qod()}<input type="search" id="q" placeholder="Search by title or author" aria-label="Search books"><div id="res">${homeList()}</div>`},
+book(){const b=bk(st.cur),on=st.saved.some(x=>x.id===b.id),has=P.some(p=>p.b===b.id);
+return `<div class="detail">${cover(b,1)}<div><h1>${b.t}</h1><p class="muted">by ${b.a}</p><p><span class="tag">${b.g}</span></p><p><span class="stars">${stars(b.r)}</span> ${b.r} average rating</p><p>${b.s}</p>${on?`<button class="btn ink" disabled>In your list ✓</button> <a class="btn ghost" href="#saved">My saved list</a>`:`<button class="btn" data-act="save">Add to my list</button>`}<p><a class="btn ghost" href="https://openlibrary.org/search?q=${encodeURIComponent(b.t)}" target="_blank" rel="noopener">Read digitally</a></p>${has?`<p><a href="#reviews">Read the blog review</a></p>`:""}<p class="muted">Looking for something free? Browse the <a href="#ebooks">free eBooks</a>.</p></div></div>`},
+saved(){const rows=st.saved.map(s=>{const b=bk(s.id);return `<div class="row">${cover(b)}<div class="info"><strong>${b.t}</strong><span class="muted">${b.a}</span><label>Status<select data-f="status" data-id="${b.id}">${ST.map(([v,l])=>`<option value="${v}"${s.status===v?" selected":""}>${l}</option>`).join("")}</select></label><label>Rating<select data-f="rating" data-id="${b.id}"><option value="">Not rated</option>${[1,2,3,4,5].map(n=>`<option value="${n}"${s.rating===n?" selected":""}>${n} ★</option>`).join("")}</select></label><button class="link" data-act="remove" data-id="${b.id}">Remove</button></div></div>`}).join("");
+const empty=ENH?`<div class="card empty"><h2>Your list is empty</h2><p class="muted">Save a book from your recommendations and it will show up here.</p><a class="btn" href="#home">Find books</a></div>`:"";
+const c=k=>st.saved.filter(s=>s.status===k).length;return `<h1>My saved list</h1>`+chal()+(rows?`<p class="muted">${c("want_to_read")} want to read · ${c("reading")} reading · ${c("read")} read</p>`:"")+(rows||empty)}
+};
+function go(){let v=location.hash.slice(1);if(!V[v])v=ENH?"login":"quiz";$("#app").innerHTML=V[v]();const qi=$("#q");if(qi)qi.value=st.q;$("#nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}"${k===(["nq","trivia","reader","fun"].includes(v)?"quizzes":v)?' aria-current="page"':""}>${l}</a>`).join("")}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act,id=el.dataset.id;
+if(a==="open"){st.cur=id;location.hash="#book"}
+else if(a==="save"){if(!st.saved.some(x=>x.id===st.cur))st.saved.push({id:st.cur,status:"want_to_read",rating:null});go()}
+else if(a==="remove"){st.saved=st.saved.filter(x=>x.id!==id);go()}
+else if(a==="qa"){st.qz.ans.push(+el.dataset.i);if(st.qz.ans.length<QZ.length)st.qz.i++;go()}
+else if(a==="qreset"){st.qz={i:0,ans:[]};go()}
+else if(a==="ta"){if(st.tv.pick===null){st.tv.pick=+el.dataset.i;if(st.tv.pick===TV[st.tv.i].a)st.tv.score++;go()}}
+else if(a==="tn"){if(st.tv.i<TV.length-1){st.tv.i++;st.tv.pick=null}else st.tv.done=true;go()}
+else if(a==="treset"){st.tv={i:0,score:0,pick:null,done:false};go()}
+else if(a==="ra"){st.rt.ans.push(+el.dataset.i);if(st.rt.ans.length<RQ.length)st.rt.i++;go()}
+else if(a==="rreset"){st.rt={i:0,ans:[]};go()}
+else if(a==="pub"){const n=$("#rn").value.trim(),t=$("#rt").value.trim(),x=$("#rx").value.trim();
+if(!n||!t||!x){const m=$("#rm");m.className="note err";m.textContent="Please fill in your name, a title, and your review.";return}
+P.unshift({b:$("#rb").value,t:t,by:n,d:new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),r:+$("#rr").value,x:x,m:""});st.rmsg=["ok","Your review is live at the top of the list."];go()}
+else if(a==="fstart"){st.fz={id:id,i:0,ans:[],pick:null,score:0,done:false};location.hash="#fun"}
+else if(a==="fa"){const Q=fq();st.fz.ans.push(+el.dataset.i);if(st.fz.ans.length<Q.q.length)st.fz.i++;go()}
+else if(a==="fp"){const Q=fq();if(st.fz.pick===null){st.fz.pick=+el.dataset.i;if(st.fz.pick===Q.q[st.fz.i].a)st.fz.score++;go()}}
+else if(a==="fn"){const Q=fq();if(st.fz.i<Q.q.length-1){st.fz.i++;st.fz.pick=null}else st.fz.done=true;go()}
+else if(a==="freset"){st.fz={id:st.fz.id,i:0,ans:[],pick:null,score:0,done:false};go()}
+else if(a==="login"){location.hash="#quiz"}
+else if(a==="quiz"){if(ENH){st.msg=st.sel.size?["ok","Saved! We picked books for you based on "+[...st.sel].join(", ")+"."]:["err","Pick at least one genre to continue."];go()}else location.hash="#home"}});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.matches(".chip input")){t.checked?st.sel.add(t.value):st.sel.delete(t.value);if(st.msg){st.msg=null;go()}}
+else if(t.dataset.goal){st.goal=+t.value;go()}
+else if(t.dataset.f){const x=st.saved.find(s=>s.id===t.dataset.id);x[t.dataset.f]=t.dataset.f==="rating"?(t.value?+t.value:null):t.value;go()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){st.q=e.target.value;$("#res").innerHTML=homeList()}});
+addEventListener("hashchange",()=>{st.msg=null;st.rmsg=null;go();scrollTo(0,0)});
+go();
+</script>
+</body>
+</html>
